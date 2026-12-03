@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Teachers</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="main-content">
+
+<h1>Teacher Management</h1>
+
+<a href="add-teacher.html" class="card-btn">
+Add Teacher
+</a>
+
+<input
+type="text"
+id="search"
+class="search-box"
+placeholder="🔍 Search by Name, Teacher ID or Department">
+
+<br><br>
+
+<table class="student-table">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Teacher ID</th>
+
+<th>Department</th>
+
+<th>Phone</th>
+
+<th>Action</th>
+
+</tr>
+
+<tr>
+
+                <td>1</td>
+                <td>Mr. John Doe</td>
+                <td>TCH123</td>
+                <td>Computer Science</td>
+                <td>976342xxx</td>
+
+               <td>
+                    <button class="edit-btn">
+                    <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+
+                    <button class="delete-btn">
+                    <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </td>
+</tr>
+
+<tr>
+
+                <td>2</td>
+                <td>Ms. Jane Smith</td>
+                <td>TCH456</td>
+                <td>Mathematics</td>
+                <td>987654xxx</td>
+
+               <td>
+                    <button class="edit-btn">
+                    <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+
+                    <button class="delete-btn">
+                    <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </td>
+</tr>
+
+<tr>
+
+                <td>3</td>
+                <td>Mr. Michael Johnson</td>
+                <td>TCH789</td>
+                <td>Physics</td>
+                <td>965432xxx</td>
+
+                <td>
+                    <button class="edit-btn">
+                    <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+
+                    <button class="delete-btn">
+                    <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </td>
+</tr>
+
+<tr>
+
+                <td>4</td>
+                <td>Ms. Emily Davis</td>
+                <td>TCH321</td>
+                <td>Chemistry</td>
+                <td>978654xxx</td>
+
+                <td>
+                    <button class="edit-btn">
+                     <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+
+                    <button class="delete-btn">
+                    <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </td>
+</tr>
+
+<tr>
+
+                <td>5</td>
+                <td>Mr. David Wilson</td>
+                <td>TCH654</td>
+                <td>Python Programming</td>
+                <td>987321xxx</td>
+
+                <td>
+                    <button class="edit-btn">
+                    <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+
+                    <button class="delete-btn">
+                    <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </td>
+</td>
+</tr>
+
+<tr>
+
+                <td>6</td>
+                <td>Ms. Sarah Brown</td>
+                <td>TCH987</td>
+                <td>Java Programming</td>
+                <td>976543xxx</td>
+
+               <td>
+                    <button class="edit-btn">
+                    <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+
+                    <button class="delete-btn">
+                    <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </td>
+</tr>
+
+<tr>
+
+                <td>7</td>
+                <td>Mr. Daniel Lee</td>
+                <td>TCH246</td>
+                <td>Data Science</td>
+                <td>987654xxx</td>
+
+                <td>
+                    <button class="edit-btn">
+                    <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+
+                    <button class="delete-btn">
+                    <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </td>
+</tr>
+
+<tr>
+
+                <td>8</td>
+                <td>Ms. Olivia Martinez</td>
+                <td>TCH135</td>
+                <td>Machine Learning</td>
+                <td>976543xxx</td>
+
+                <td>
+                    <button class="edit-btn">
+                    <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+
+                    <button class="delete-btn">
+                    <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </td>
+</tr>
+
+</thead>
+
+<tbody id="teacherTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+fetch("/teachers")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+let output="";
+
+data.forEach(t=>{
+
+output+=`
+
+<tr>
+
+<td>${t.id}</td>
+
+<td>${t.name}</td>
+
+<td>${t.teacher_id}</td>
+
+<td>${t.department}</td>
+
+<td>${t.phone}</td>
+
+<td>${t.email}</td>
+
+<td>
+
+    <button>Edit</button>
+
+    <button>Delete</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("teacherTable").innerHTML=output;
+
+});
+
+</script>
+
+</body>
+
+</html>

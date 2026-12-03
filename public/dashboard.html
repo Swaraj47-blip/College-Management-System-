@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            <h2>CollegeMS</h2>
+
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="/dashboard" class="active-menu">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="students.html">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    Students
+                </a>
+            </li>
+
+            <li>
+                <a href="teachers.html">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    Teachers
+                </a>
+            </li>
+
+            <li>
+                <a href="courses.html">
+                    <i class="fa-solid fa-book-open"></i>
+                    Courses
+                </a>
+            </li>
+
+            <li>
+                <a href="index.html">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>Admin Dashboard</h1>
+
+            <div class="admin">
+
+                <i class="fa-solid fa-circle-user"></i>
+
+                Admin
+
+            </div>
+
+        </div>
+
+        <!-- Cards -->
+
+        <div class="dashboard-cards">
+
+            <div class="dash-card">
+
+                <i class="fa-solid fa-user-graduate"></i>
+
+                <h2 id="studentCount">6</h2>
+
+                <p>Total Students</p>
+
+            </div>
+
+            <div class="dash-card">
+
+                <i class="fa-solid fa-chalkboard-user"></i>
+
+                <h2>8</h2>
+
+                <p>Total Teachers</p>
+
+            </div>
+
+            <div class="dash-card">
+
+                <i class="fa-solid fa-book-open"></i>
+
+                <h2>6</h2>
+
+                <p>Total Courses</p>
+
+            </div>
+
+            <div class="dash-card">
+
+                <i class="fa-solid fa-building-columns"></i>
+
+                <h2>1</h2>
+
+                <p>College</p>
+
+            </div>
+
+        </div>
+
+        <!-- Quick Actions -->
+
+        <h2 class="section-title">
+
+            Quick Actions
+
+        </h2>
+
+        <div class="quick-actions">
+
+            <a href="students.html">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                Student
+
+            </a>
+
+            <a href="teachers.html">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                Teacher
+
+            </a>
+
+            <a href="courses.html">
+
+                <i class="fa-solid fa-book"></i>
+
+                Course
+
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+Promise.all([
+    fetch("/students").then(res => res.json()),
+    fetch("/teachers").then(res => res.json()),
+    fetch("/courses").then(res => res.json())
+])
+.then(([students, teachers, courses]) => {
+
+    document.getElementById("studentCount").textContent = students.length;
+    document.getElementById("teacherCount").textContent = teachers.length;
+    document.getElementById("courseCount").textContent = courses.length;
+
+});
+
+</script>
+
+</body>
+
+</html>

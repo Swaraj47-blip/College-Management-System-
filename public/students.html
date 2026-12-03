@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Students</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- Sidebar -->
+
+<aside class="sidebar">
+
+<div class="sidebar-logo">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+<h2>CollegeMS</h2>
+
+</div>
+
+<ul>
+
+<li><a href="dashboard.html">Dashboard</a></li>
+
+<li><a href="students.html" class="active-menu">Students</a></li>
+
+<li><a href="teachers.html">Teachers</a></li>
+
+<li><a href="courses.html">Courses</a></li>
+
+<li><a href="index.html">Logout</a></li>
+
+</ul>
+
+</aside>
+
+<!-- Main -->
+
+<main class="main-content">
+
+<div class="topbar">
+
+<h1>Student Management</h1>
+
+<a href="add-student.html" class="card-btn">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Student
+
+</a>
+
+</div>
+
+<input
+type="text"
+id="search"
+class="search-box"
+placeholder="🔍 Search by Name, Roll No or Course">
+
+<br><br>
+
+<table class="student-table">
+
+<thead>
+
+<tr>
+
+    <th>ID</th>
+
+    <th>Name</th>
+
+    <th>Roll No</th>
+
+    <th>Course</th>
+
+    <th>Phone</th>
+
+    <th>Email</th>
+
+    <th>Actions</th>
+
+</tr>
+</thead>
+
+<tr>
+
+    <td>1</td>
+    <td>Lomesh</td>
+    <td>32</td>
+    <td>B.Tech</td>
+    <td>978564xxxx</td>
+    <td>lomesh@example.com</td>
+    <td>
+    <button class="edit-btn">
+        <i class="fa-solid fa-pen"></i> Edit
+    </button>
+
+    <button class="delete-btn">
+        <i class="fa-solid fa-trash"></i> Delete
+    </button>
+</td>
+</tr>
+
+<tr>
+
+    <td>2</td>
+    <td>Ramesh</td>
+    <td>33</td>
+    <td>BCA</td>
+    <td>978564xxxx</td>
+    <td>ramesh@example.com</td>
+    <td>
+    <button class="edit-btn">
+        <i class="fa-solid fa-pen"></i> Edit
+    </button>
+
+    <button class="delete-btn">
+        <i class="fa-solid fa-trash"></i> Delete
+    </button>
+</td>
+</tr>
+
+<tr>
+
+    <td>3</td>
+    <td>Suresh</td>
+    <td>34</td>
+    <td>BBA</td>
+    <td>978564xxxx</td>
+    <td>surendra@example.com</td>
+    <td>
+    <button class="edit-btn">
+        <i class="fa-solid fa-pen"></i> Edit
+    </button>
+
+    <button class="delete-btn">
+        <i class="fa-solid fa-trash"></i> Delete
+    </button>
+</td>
+</tr>
+
+<tr>
+
+    <td>4</td>
+    <td>Rohit</td>
+    <td>35</td>
+    <td>MCA</td>
+    <td>978564xxxx</td>
+    <td>rohit@example.com</td>
+    <td>
+    <button class="edit-btn">
+        <i class="fa-solid fa-pen"></i> Edit
+    </button>
+
+    <button class="delete-btn">
+        <i class="fa-solid fa-trash"></i> Delete
+    </button>
+</td>
+</tr>
+
+<tr>
+
+    <td>5</td>
+    <td>Neha</td>
+    <td>36</td>
+    <td>Polytechnic</td>
+    <td>978564xxxx</td>
+    <td>neha@example.com</td>
+    <td>
+    <button class="edit-btn">
+        <i class="fa-solid fa-pen"></i> Edit
+    </button>
+
+    <button class="delete-btn">
+        <i class="fa-solid fa-trash"></i> Delete
+    </button>
+</td>
+</tr>
+
+<tr>
+
+    <td>6</td>
+    <td>Priya</td>
+    <td>37</td>
+    <td>MBA</td>
+    <td>978564xxxx</td>
+    <td>priya@example.com</td>
+    <td>
+    <button class="edit-btn">
+        <i class="fa-solid fa-pen"></i> Edit
+    </button>
+
+    <button class="delete-btn">
+        <i class="fa-solid fa-trash"></i> Delete
+    </button>
+</td>
+</tr>
+
+</thead>
+
+<tbody id="studentTable">
+
+</tbody>
+
+</table>
+
+</main>
+
+</div>
+
+<script>
+
+loadStudents();
+
+const searchBox = document.getElementById("search");
+
+searchBox.addEventListener("keyup", function () {
+
+    const value = this.value;
+
+    if (value === "") {
+
+        loadStudents();
+
+        return;
+
+    }
+
+    fetch("/search-student?search=" + encodeURIComponent(value))
+
+        .then(res => res.json())
+
+        .then(showStudents);
+
+});
+
+function loadStudents() {
+
+    fetch("/students")
+
+        .then(res => res.json())
+
+        .then(showStudents);
+
+}
+
+function showStudents(data) {
+
+    let output = "";
+
+    data.forEach(student => {
+
+        output += `
+        <tr>
+
+            <td>${student.id}</td>
+
+            <td>${student.name}</td>
+
+            <td>${student.roll_no}</td>
+
+            <td>${student.course}</td>
+
+            <td>${student.phone}</td>
+
+            <td>${student.email}</td>
+
+            <td>
+
+                <a href="edit-student.html?id=${student.id}" class="edit-btn">
+                    Edit
+                </a>
+
+                <button
+                    onclick="deleteStudent(${student.id})"
+                    class="delete-btn">
+
+                    Delete
+
+                </button>
+
+            </td>
+
+        </tr>
+        `;
+
+    });
+
+    document.getElementById("studentTable").innerHTML = output;
+
+}
+
+function deleteStudent(id) {
+
+    if (!confirm("Delete this student?")) {
+
+        return;
+
+    }
+
+    fetch("/delete-student/" + id, {
+
+        method: "POST"
+
+    })
+
+    .then(res => res.json())
+
+    .then(data => {
+
+        alert(data.message);
+
+        loadStudents();
+
+    });
+
+}
+
+</script>
+
+
+
+</body>
+
+</html>

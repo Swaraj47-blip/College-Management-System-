@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Student</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            <h2>CollegeMS</h2>
+
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="/dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/students" class="active-menu">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    Students
+                </a>
+            </li>
+
+            <li>
+                <a href="/teachers">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    Teachers
+                </a>
+            </li>
+
+            <li>
+                <a href="/courses">
+                    <i class="fa-solid fa-book-open"></i>
+                    Courses
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>Add New Student</h1>
+
+        </div>
+
+        <div class="form-container">
+
+            <form action="/add-student" method="POST">
+
+                <div class="input-group">
+
+                    <label>Student Name</label>
+
+                    <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter Student Name"
+                    required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Roll Number</label>
+
+                    <input
+                    type="number"
+                    name="roll_no"
+                    placeholder="Enter Roll Number"
+                    required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Course</label>
+
+                    <select name="course" required>
+
+                        <option value="">Select Course</option>
+
+                        <option>B.Tech</option>
+                        <option>BCA</option>
+                        <option>BBA</option>
+                        <option>MCA</option>
+                        <option>MBA</option>
+                        <option>Polytechnic</option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Phone Number</label>
+
+                    <input
+                    type="tel"
+                    name="phone"
+                     maxlength="10"
+                    pattern="[0-9]{10}">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Email</label>
+
+                    <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter Email">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Address</label>
+
+                    <textarea
+                    name="address"
+                    rows="4"
+                    placeholder="Enter Address"></textarea>
+
+                </div>
+
+                <div class="button-group">
+
+                    <button type="submit" class="save-btn">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        Save Student
+
+                    </button>
+
+                    <a href="students.html" class="cancel-btn">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        Back
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

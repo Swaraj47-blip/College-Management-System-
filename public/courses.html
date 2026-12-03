@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Course Management</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="main-content">
+
+<h1>Course Management</h1>
+
+<a href="add-course.html" class="card-btn">
+
+Add Course
+
+</a>
+
+<input
+type="text"
+id="search"
+class="search-box"
+placeholder="🔍 Search by Course Name, Course Code or Department">
+
+<br><br>
+
+<table class="student-table">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Course Name</th>
+
+<th>Course Code</th>
+
+<th>Department</th>
+
+<th>Duration</th>
+
+
+</tr>
+
+<tr>
+
+    <td>1</td>
+        <td>B.Tech</td>
+        <td>4 Years</td>
+        <td>₹80,000</td>
+
+       <td>
+            <button class="edit-btn">
+            <i class="fa-solid fa-pen"></i> Edit
+            </button>
+
+            <button class="delete-btn">
+            <i class="fa-solid fa-trash"></i> Delete
+            </button>
+        </td>
+
+</tr>
+
+<tr>
+
+    <td>2</td>
+        <td>MCA</td>
+        <td>2 Years</td>
+        <td>70,000</td>
+
+        <td>
+            <button class="edit-btn">
+            <i class="fa-solid fa-pen"></i> Edit
+            </button>
+
+            <button class="delete-btn">
+            <i class="fa-solid fa-trash"></i> Delete
+            </button>
+        </td>
+
+</tr>
+
+    <td>3</td>
+        <td>BCA</td>
+        <td>3 Years</td>
+        <td>₹50,000</td>
+
+        <td>
+            <button class="edit-btn">
+            <i class="fa-solid fa-pen"></i> Edit
+            </button>
+
+            <button class="delete-btn">
+            <i class="fa-solid fa-trash"></i> Delete
+            </button>
+        </td>
+    </td>
+
+<tr>
+
+    <td>4</td>
+        <td>MBA</td>
+        <td>2 Years</td>
+        <td>₹70,000</td>
+
+        <td>
+            <button class="edit-btn">
+            <i class="fa-solid fa-pen"></i> Edit
+            </button>
+
+            <button class="delete-btn">
+            <i class="fa-solid fa-trash"></i> Delete
+            </button>
+        </td>
+    </td>
+
+
+<tr>
+
+        <td>5</td>
+        <td>BBA</td>
+        <td>3 Years</td>
+        <td>₹60,000</td>
+
+        <td>
+            <button class="edit-btn">
+            <i class="fa-solid fa-pen"></i> Edit
+            </button>
+
+            <button class="delete-btn">
+            <i class="fa-solid fa-trash"></i> Delete
+            </button>
+        </td>
+</tr>
+
+<tr>
+
+        <td>6</td>
+        <td>Polytechnic</td>
+        <td>3 Years</td>
+        <td>₹40,000</td>
+
+        <td>
+
+            <button class="edit-btn">
+                <i class="fa-solid fa-pen"></i> Edit
+            </button>
+
+            <button class="delete-btn">
+                <i class="fa-solid fa-trash"></i> Delete
+            </button>
+        </td>
+
+
+</thead>
+
+<tbody id="courseTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+fetch("/courses")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+let output="";
+
+data.forEach(course=>{
+
+output+=`
+
+<tr>
+
+<td>${course.id}</td>
+
+<td>${course.course_name}</td>
+
+<td>${course.course_code}</td>
+
+<td>${course.department}</td>
+
+<td>${course.duration}</td>
+
+<td>${course.teacher_name}</td>
+
+</tr>
+
+`;
+
+});
+
+document.getElementById("courseTable").innerHTML=output;
+
+});
+
+</script>
+
+</body>
+
+</html>
